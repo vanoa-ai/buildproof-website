@@ -169,7 +169,7 @@
   // De head zet html.js; zonder dit vlaggetje haalt een vangnet de verberg-klasse weer weg
   window.__bp = true;
   document.documentElement.classList.add('js');
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var calm = false; // animaties ook met 'Verminder beweging' aan
   var revealEls = $all('[data-reveal], [data-fill]');
   function reveal(elm) {
     elm.classList.add('is-in');

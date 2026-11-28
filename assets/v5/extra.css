@@ -192,7 +192,7 @@
   .dp-list em { font-size: 9.5px; padding: 1px 5px; }
   .dp-btn { font-size: 12.5px; gap: 6px; }
 }
-@media (prefers-reduced-motion: no-preference) {
+@media all {
   .chat .bub { animation: bub-in .5s var(--ease, ease) both; }
   .chat .b1 { animation-delay: .15s; } .chat .b2 { animation-delay: .35s; } .chat .b3 { animation-delay: .55s; } .chat .b4 { animation-delay: .75s; }
   .chaos-arrow { animation: bub-in .5s ease 1s both; }

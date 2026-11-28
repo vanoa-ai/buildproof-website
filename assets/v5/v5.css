@@ -772,12 +772,10 @@ button.kv:hover { transform: translateY(-2px); box-shadow: var(--sh-1); }
 }
 
 /* ---------- Beweging ---------- */
-@media (prefers-reduced-motion: no-preference) {
+/* Animaties draaien ook met 'Verminder beweging' aan (keuze eigenaar) */
+@media all {
   html.js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--d, 0s); }
   html.js [data-reveal].is-in { opacity: 1; transform: none; }
   /* In veegbare rijen staat alles direct klaar */
   @media (max-width: 719px) { html.js .proofs [data-reveal] { opacity: 1; transform: none; } }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
