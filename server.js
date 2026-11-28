@@ -26,9 +26,17 @@ app.use((req, res, next) => {
   next();
 });
 
+// Eén domein: www en site.buildproof.nl gaan naar buildproof.nl
+app.use((req, res, next) => {
+  const host = (req.hostname || '').toLowerCase();
+  if (host === 'www.buildproof.nl' || host === 'site.buildproof.nl') return res.redirect(301, 'https://buildproof.nl' + req.originalUrl);
+  next();
+});
+
 // Oude prototypes en de oude agenda-url gaan naar de echte pagina's
 app.use((req, res, next) => {
   if (/^\/(buildproof-(nieuw|v3|v4|v5)|installatieflow)(\/|$)/.test(req.path)) return res.redirect(301, '/');
+  if (/^\/test(\/|$)/.test(req.path)) return res.redirect(301, '/');
   if (/^\/calendly(\/|$)/.test(req.path)) return res.redirect(301, '/demo/');
   if (/^\/privacyverklaring(\/|$)/.test(req.path)) return res.redirect(301, '/privacybeleid/');
   if (/^\/voorwaarden(\/|$)/.test(req.path)) return res.redirect(301, '/algemene-voorwaarden/');
