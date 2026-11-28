@@ -152,3 +152,52 @@
 .article p, .article li { font-size: 16.5px; line-height: 1.75; margin: 0; }
 .article ul { list-style: disc; padding-left: 22px; margin: 0; display: grid; gap: 6px; }
 .article strong { color: var(--navy); }
+
+/* Stappenplan hero: van WhatsApp-chaos naar dossier */
+.sp-head { display: grid; gap: 40px; }
+.sp-head > * { min-width: 0; }
+@media (min-width: 1024px) { .sp-head { grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; } }
+.chaos-vis { position: relative; height: 380px; max-width: 460px; width: 100%; margin: 0 auto; }
+@media (min-width: 1024px) { .chaos-vis { height: 400px; margin: 0 0 0 auto; } }
+.chat { position: absolute; left: 0; top: 10px; width: 238px; padding: 0 0 14px; border-radius: 20px; background: #ece5dd; box-shadow: var(--sh-2); overflow: hidden; transform: rotate(-4deg); filter: saturate(.85); }
+.chat-top { position: relative; background: #075e54; color: #fff; padding: 10px 14px; }
+.chat-top b { display: block; font-size: 13px; font-weight: 600; color: #fff; }
+.chat-top span { display: block; font-size: 10.5px; opacity: .8; }
+.bub { position: relative; margin: 8px 10px 0; max-width: 84%; background: #fff; border-radius: 10px; padding: 6px 9px 14px; font-size: 12px; line-height: 1.35; color: #222; box-shadow: 0 1px 1px rgba(0,0,0,.08); }
+.bub small { display: block; font-size: 10.5px; font-weight: 600; color: #c2410c; }
+.bub.b4 small { color: #1d4ed8; }
+.bub.me { margin-left: auto; background: #dcf8c6; }
+.bub time { position: absolute; right: 8px; bottom: 3px; font-size: 9px; color: #888; }
+.bub.img i { display: block; height: 54px; margin: 4px 0 5px; border-radius: 6px; background: linear-gradient(135deg, #9aa5b1, #c9ced4 60%, #b8a98f); }
+.chat-badge { display: inline-block; margin-left: 6px; background: #25d366; color: #fff; font-style: normal; font-size: 9.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; vertical-align: 1px; }
+.chaos-arrow { position: absolute; left: 150px; top: 250px; width: 96px; color: var(--amber-600); transform: rotate(-8deg); z-index: 2; }
+.dphone { position: absolute; right: 0; top: 0; width: 214px; background: #fff; border-radius: 30px; border: 7px solid var(--ink-900); box-shadow: var(--sh-3); padding: 16px 12px 13px; color: var(--navy); z-index: 3; }
+.dp-top small { display: block; font-size: 9.5px; text-transform: uppercase; letter-spacing: .14em; color: var(--slate-500); font-weight: 600; }
+.dp-top b { display: block; font-size: 17px; font-weight: 700; line-height: 1.25; }
+.dp-top span { display: block; font-size: 11.5px; color: var(--slate-500); margin: 1px 0 10px; }
+.dp-state { display: flex; align-items: center; gap: 7px; background: var(--ok-bg); color: var(--ok); border-radius: 10px; padding: 7px 9px; font-size: 11.5px; font-weight: 600; margin-bottom: 7px; }
+.dp-state i { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ok-500); color: #fff; flex: none; }
+.dp-state svg { width: 11px; height: 11px; }
+.dp-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; list-style: none; margin: 0; padding: 0; }
+.dp-list li { display: flex; justify-content: space-between; align-items: center; gap: 6px; background: var(--mist-100); border-radius: 10px; padding: 8px 9px; font-size: 12px; font-weight: 500; }
+.dp-list em { white-space: nowrap; font-style: normal; font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--ok-bg); color: var(--ok); font-variant-numeric: tabular-nums; }
+.dp-btn { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; background: var(--amber); border-radius: 12px; min-height: 42px; font-weight: 600; font-size: 13.5px; }
+.dp-btn svg { width: 17px; height: 17px; }
+@media (max-width: 479px) {
+  .chaos-vis { height: 360px; }
+  .chat { width: 206px; }
+  .dphone { width: 188px; top: 34px; }
+  .chaos-arrow { display: none; }
+  .dp-list li { font-size: 11px; padding: 7px 8px; }
+  .dp-list em { font-size: 9.5px; padding: 1px 5px; }
+  .dp-btn { font-size: 12.5px; gap: 6px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chat .bub { animation: bub-in .5s var(--ease, ease) both; }
+  .chat .b1 { animation-delay: .15s; } .chat .b2 { animation-delay: .35s; } .chat .b3 { animation-delay: .55s; } .chat .b4 { animation-delay: .75s; }
+  .chaos-arrow { animation: bub-in .5s ease 1s both; }
+  .dphone { animation: dp-in .7s cubic-bezier(.2,.8,.2,1) 1.15s both; }
+  .dp-state { animation: bub-in .4s ease 1.7s both; }
+}
+@keyframes bub-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes dp-in { from { opacity: 0; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: none; } }
