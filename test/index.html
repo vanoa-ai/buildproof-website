@@ -68,7 +68,9 @@
 @media (prefers-reduced-motion:no-preference){
 .hero-art .hk{opacity:0;animation:hk-in .5s cubic-bezier(.34,1.56,.64,1) forwards;animation-delay:calc(.25s + var(--i)*.08s)}
 .hero-art .hk-call{opacity:0;transform-origin:50% 100%;animation:hk-call .5s cubic-bezier(.34,1.56,.64,1) 1.35s forwards}
+.hero-roi{opacity:0;transform-origin:30% 50%;animation:hk-pop .55s cubic-bezier(.34,1.7,.64,1) 2.05s forwards}
 }
+@keyframes hk-pop{0%{opacity:0;transform:scale(.6)}60%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes hk-in{from{opacity:0;transform:translateY(14px) scale(.8)}to{opacity:1;transform:none}}
 @keyframes hk-call{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
 </style>
